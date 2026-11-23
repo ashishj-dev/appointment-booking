@@ -1,122 +1,48 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import ServiceSelect from "./components/ServiceSelect";
+import SelectionSummary from "./components/SelectionSummary";
 
-function App() {
-  const [count, setCount] = useState(0)
+const SAMPLE_SERVICES = [
+  { id: 1, name: "Haircut & Styling", durationMin: 45, price: 600 },
+  { id: 2, name: "Skin Consultation", durationMin: 30, price: 800 },
+  { id: 3, name: "Facial Glow Therapy", durationMin: 60, price: 1500 },
+];
+
+export default function App() {
+  const [selectedServiceId, setSelectedServiceId] = useState(null);
+
+  const selectedService = SAMPLE_SERVICES.find(
+    (service) => service.id === selectedServiceId
+  );
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <nav className=" bg-blue-400 text-4xl text-white text-center p-4">Salon Booking</nav>
+      <div className="min-h-screen bg-slate-100 py-10 px-4 font-sans">
+        <div className="mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <header className="border-b border-slate-200 pb-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Salon Appointment Booking
+            </p>
+            <h1 className="mt-1 text-3xl font-bold text-slate-900">
+              Book an Appointment
+            </h1>
+            <p className="mt-1 text-sm text-slate-600">
+              Select a service to see duration and pricing.
+            </p>
+          </header>
 
-      <div className="ticks"></div>
+          <main className="mt-6 space-y-6">
+            <ServiceSelect
+              services={SAMPLE_SERVICES}
+              selectedServiceId={selectedServiceId}
+              onSelectService={setSelectedServiceId}
+            />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+            <SelectionSummary selectedService={selectedService} />
+          </main>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      </div>
     </>
-  )
+  );
 }
-
-export default App
