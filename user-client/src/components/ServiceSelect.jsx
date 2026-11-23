@@ -28,7 +28,7 @@ const ServiceSelect = ({ services, selectedServiceId, onSelectService }) => {
 
                 {services.map((service) => (
                     <option key={service.id} value={service.id}>
-                        {service.name} ({service.durationMin} mins . ${service.price})
+                        {service.name} ({service.durationMin} mins . ₹{service.price})
                     </option>
                 ))}
             </select>
