@@ -1,6 +1,10 @@
 import React from 'react'
+import { getTodayDateString } from '../utils/date.js';
 
 const DateTimePicker = ({ selectedDate, selectedSlot, availableSlots, onDateChange, onSlotChange }) => {
+
+    const todayStr = getTodayDateString();
+
     return (
         <div className="space-y-4">
             <div>
@@ -13,6 +17,7 @@ const DateTimePicker = ({ selectedDate, selectedSlot, availableSlots, onDateChan
                 <input
                     id="appointment-date"
                     type="date"
+                    min={todayStr}
                     value={selectedDate}
                     onChange={(e) => onDateChange(e.target.value)}
                     className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-slate-900 focus:outline-none"

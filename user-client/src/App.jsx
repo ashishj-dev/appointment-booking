@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Routes, Route, Link } from "react-router-dom";
 import BookAppointmentPage from "./pages/BookAppointmentPage";
 import MyAppointmentsPage from "./pages/MyAppointmentsPage";
+import HomePage from "./pages/HomePage";
 
 
 const SAMPLE_SERVICES = [
@@ -27,13 +28,28 @@ export default function App() {
     setAppointments((prev) => [newAppointment, ...prev])
   }
 
+  function handleCancelAppointment(appointmentId) {
+    setAppointments((prev) =>
+      prev.map((apt) => apt.id === appointmentId ? { ...apt, status: "Cancelled" } : apt)
+    )
+  }
+
+  function handleRescheduleAppointment(appointmentId, nextDate, nextSlot) {
+    setAppointments((prev) =>
+      prev.map((apt) => apt.id === appointmentId ? { ...apt, date: nextDate, slot: nextSlot, status: "Rescheduled" } : apt)
+    )
+  }
+
   return (
     <>
       <nav className="bg-blue-400  text-center p-4">
         <h1 className="text-4xl text-white">Salon Booking</h1>
 
         <div className="nav-btns flex gap-2 flex-row">
-
+          <Link
+            className="rounded-lg bg-slate-800 px-3.5 py-2 text-sm font-medium text-white hover:bg-slate-700 transition"
+            to="/"
+          >Home</Link>
           <Link className="book bg-gray-100 text-black rounded-2xl p-2 hover:bg-blue-500  hover:text-white" to="/booking">Book Appointment</Link>
           <Link className="appointments bg-gray-100 text-black rounded-2xl p-2 hover:bg-blue-500  hover:text-white" to="/my-appointments">My Appointments</Link>
         </div>
@@ -41,13 +57,20 @@ export default function App() {
       </nav>
 
       <Routes>
+
+        <Route path="/" element={<HomePage services={SAMPLE_SERVICES} />} />
+
         <Route path="/booking" element={<BookAppointmentPage
           services={SAMPLE_SERVICES}
           availableSlots={SAMPLE_SLOTS}
           onAddAppointment={handleAddAppointment} />} />
 
-        <Route path="/my-appointments" element={<MyAppointmentsPage />} />
-        
+        <Route path="/my-appointments" element={<MyAppointmentsPage
+          appointments={appointments}
+          availableSlots={SAMPLE_SLOTS}
+          onCancelAppointment={handleCancelAppointment}
+          onRescheduleAppointment={handleRescheduleAppointment} />} />
+
       </Routes>
 
     </>
