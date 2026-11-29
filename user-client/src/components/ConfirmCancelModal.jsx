@@ -34,4 +34,4 @@ const ConfirmCancelModal = ({ appointment, onConfirmYes, onCancelNo }) => {
   );
 };
 
-export default ConfirmCancelModal;
+export default ConfirmCancelModal;  
